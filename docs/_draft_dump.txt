@@ -1,0 +1,186 @@
+=== FILE: C:\\Users\\K BHARAGAVA RAM\\Downloads\\report 2.docx
+paragraphs: 325
+tables: 6
+sections: 1
+section0 page=8.27x11.69in margins LRTB=1.00,1.00,1.00,1.00
+--- STYLES used ---
+Abstract, Normal, paper title
+--- CONTENT ---
+[0|paper title|align=None] AN ADAPTIVE HYBRID ASSURANCE FRAMEWORK FOR RELIABLE AGENTIC AI UNDER DEPLOYMENT DRIFT
+[1|paper title|empty]
+[2|Normal|align=CENTER (1)] CAPSTONE PROJECT REPORT
+[3|Normal|empty]
+[4|Normal|align=CENTER (1)] Submitted by
+[5|Normal|empty]
+[6|Normal|align=CENTER (1)] Kakumanu Bhargava Ram– 99230040583
+[7|Normal|align=CENTER (1)] Madisetty Venkata Chaitanya Lahari - 99230040641
+[8|Normal|align=CENTER (1)] Kudirella Rakesh – 99230040627
+[9|Normal|align=CENTER (1)] Gongalreddy Sree Lakshman Reddy – 99230040553
+[10|Normal|empty]
+[11|Normal|align=CENTER (1)] in partial fulfillment for the award of the degree
+[12|Normal|align=CENTER (1)] of 
+[13|Normal|align=CENTER (1)]    BACHELOR OF TECHNOLOGY
+[14|Normal|align=CENTER (1)] IN
+[15|Normal|empty]
+[16|Normal|align=CENTER (1)] COMPUTER SCIENCE AND ENGINEERING
+[17|Normal|empty]
+[18|Normal|empty]
+[19|Normal|empty]
+[20|Normal|align=CENTER (1)] SCHOOL OF COMPUTING 
+[21|Normal|align=CENTER (1)] COMPUTER SCIENCE AND ENGINEERING 
+[22|Normal|align=CENTER (1)]  KALASALINGAM ACADEMY OF RESEARCH AND EDUCATION
+[23|Normal|align=CENTER (1)] KRISHNANKOIL 626 126
+[24|Normal|empty]
+[25|Normal|align=CENTER (1)] December 2026
+[26|Normal|align=CENTER (1)] DECLARATION
+[27|Normal|empty]
+[28|Normal|align=JUSTIFY (3)] We affirm that the project work titled “AN ADAPTIVE HYBRID ASSURANCE FRAMEWORK FOR RELIABLE AGENTIC AI UNDER DEPLOYMENT DRIFT” being submitted in partial fulfillment for the award of the degree of Bachelor of Technology in Computer Science and Engineering is the original work carried out by us. It has not formed part of any other project work submitted for the award of any degree or diploma, eithe
+[29|Normal|align=JUSTIFY (3)] 								          Kakumanu Bharagava Ram
+[30|Normal|align=JUSTIFY (3)] 										        99230040583
+[31|Normal|empty]
+[32|Normal|align=JUSTIFY (3)] 							       Madisetty Venkata Chaitanya Lahari
+[33|Normal|align=JUSTIFY (3)]         99230040641
+[34|Normal|empty]
+[35|Normal|align=JUSTIFY (3)]   Kudirella Rakesh
+[36|Normal|align=JUSTIFY (3)]         99230040627
+[37|Normal|empty]
+[38|Normal|align=JUSTIFY (3)]         Gongalreddy Sree Lakshman Reddy
+[39|Normal|align=JUSTIFY (3)]         99230040553
+[40|Normal|align=None] This is to certify that the above statement made by the candidate is correct to the best of my knowledge.
+[41|Normal|align=None] Date:
+[42|Normal|empty]
+[43|Normal|align=RIGHT (2)] Signature of supervisor
+[44|Normal|align=RIGHT (2)] Ms. P. J. Kiruthiga M.E., (PhD).
+[45|Normal|align=RIGHT (2)] Assistant Professor 
+[46|Normal|align=RIGHT (2)] Department of Computer Science and Engineering
+[47|Normal|empty]
+[48|Normal|empty]
+[49|Normal|align=CENTER (1)] BONAFIDE CERTIFICATE
+[50|Normal|empty]
+[51|Normal|align=JUSTIFY (3)]  Certified that this project report “AN ADAPTIVE HYBRID ASSURANCE FRAMEWORK FOR RELIABLE AGENTIC AI UNDER DEPLOYMENT DRIFT” is the bonafide work of “Kakumanu Bhargava Ram (99230040583), Madisetty Venkata Chaitanya Lahari (99230040641), Kudirella Rakesh (99230040627), Gongalreddy Sree Lakshman Reddy (99230040553)” who carried out the project work under my supervision. 
+[52|Normal|empty]
+[53|Normal|empty]
+[54|Normal|empty]
+[55|Normal|empty]
+[56|Normal|align=None] Submitted for the Project Viva-voce examination held on ______________
+[57|Normal|empty]
+[58|Normal|empty]
+[59|Normal|empty]
+[60|Normal|empty]
+[61|Normal|empty]
+[62|Normal|align=None] Internal Examiner					                                     External Examiner
+[63|Normal|empty]
+[64|Normal|align=CENTER (1)] ACKNOWLEDGEMENT
+[65|Normal|empty]
+[66|Normal|align=JUSTIFY (3)] We would like to begin by expressing our heartfelt gratitude to the Supreme Power for the immense grace that enabled us to complete this project.
+[67|Normal|align=JUSTIFY (3)] We express our profound gratitude to the late “Kalvivallal” Thiru T. Kalasalingam, Chairman of the Kalasalingam Group of Institutions, for his visionary leadership and invaluable contributions; “Illayavallal” Dr. K. Sridharan, Founder Vice Chairman, for his continued commitment to the institution; Dr. S. Arivalagi, Chancellor; and Dr. S. Shasi Anand, Vice President, whose constant guidance, encour
+[68|Normal|align=JUSTIFY (3)] Our sincere thanks go to our Vice Chancellor, Dr. S. Narayanan, for his inspiring leadership, guidance, and Dr. V. Vasudevan, Registrar for instilling in us the strength and enthusiasm to work towards our goals.
+[69|Normal|align=JUSTIFY (3)] We would like to express our sincere appreciation to Dr. P. Deepalakshmi, Dean of the School of Computing and Director of International Ranking, for her valuable guidance. Our heartfelt gratitude also goes to our esteemed Head of Department, Dr. R. Raja Subramanian, whose unwavering support has been crucial to the successful advancement of our project.
+[70|Normal|align=JUSTIFY (3)] We are especially thankful to our Project Supervisor, Dr. R. Raja Subramanian, for his patience, motivation, enthusiasm, and vast knowledge, which greatly supported us throughout this work.
+[71|Normal|align=JUSTIFY (3)] Our sincere gratitude also goes to Dr.T.Manikumar and Mr.N.R.Sathiskumar Overall Project Coordinators, for their constant encouragement and support in completing this Capstone Project.
+[72|Normal|align=JUSTIFY (3)] Finally, we would like to thank our parents, faculty, non-teaching staff, and friends for their unwavering moral support throughout this journey.
+[73|Normal|empty]
+[74|Normal|empty]
+[75|Normal|empty]
+[76|Normal|empty]
+[77|Normal|align=CENTER (1)] SCHOOL OF COMPUTING 
+[78|Normal|align=CENTER (1)] COMPUTER SCIENCE AND ENGINEERING 
+[79|Normal|align=CENTER (1)] PROJECT SUMMARY
+[101|Normal|align=CENTER (1)] ABSTRACT
+[102|Abstract|align=None] Autonomous agents using Large Language Models show erroneous behaviours in real-world utility not captured by single-turn evaluation, such as calling wrong tools, passing empty arguments, non-deterministic Foreign Exchange Application Programming Interface behaviour, or writing to a database without review. This paper proposes a hybrid assurance framework where the Large Language Model only propos
+[103|Abstract|align=None] Keywords— Autonomous agents, large language models,  hybrid assurance framework,  guardrail actions.
+[114|Normal|align=CENTER (1)] TABLE OF CONTENTS
+[133|Normal|align=CENTER (1)] LIST OF TABLES
+[155|Normal|align=CENTER (1)] LIST OF FIGURES
+[177|Normal|align=CENTER (1)] LIST OF ACADEMIC REFERENCE COURSES
+[198|Normal|align=CENTER (1)] CHAPTER – I
+[199|Normal|align=CENTER (1)] INTRODUCTION
+[225|Normal|align=CENTER (1)] CHAPTER-II
+[226|Normal|align=CENTER (1)] LITERATURE REVIEW
+[252|Normal|align=CENTER (1)] CONCLUSION & FUTURE SCOPE
+[279|Normal|align=CENTER (1)] REFERENCES
+[307|Normal|align=CENTER (1)] INTERNAL QUALITY ASSURANCE CELL
+[308|Normal|align=CENTER (1)] PROJECT AUDIT REPORT 
+[310|Normal|align=JUSTIFY (3)] This is to certify that the project work entitled “TITLE OF THE PROJECT” categorized as an internal project done by STUDENT NAME 1, STUDENT NAME 2, STUDENT NAME 3   of the Department of Computer Science and Engineering, under the guidance of GUIDE NAME during the Even semester of the academic year 2023 - 2024 are as per the quality guidelines specified by IQAC.
+[314|Normal|align=CENTER (1)] Quality Grade  
+[318|Normal|align=CENTER (1)] Deputy Dean (IQAC)  
+[324|Normal|align=None] Administrative Quality Assurance                                                                   Dean (IQAC) 
+--- TABLE 0 7x2 ---
+Ms. P. J. Kiruthiga M.E., (PhD). | Dr.R.Raja Subramanian
+SUPERVISOR	 | HEAD OF THE DEPARTMENT  
+Assistant Professor | Associate Professor & Head 
+Computer Science and Engineering | Computer Science and Engineering
+Kalasalingam Academy of Research and Education | Kalasalingam Academy of Research and Education
+Krishnankoil 626126 | Krishnankoil 626126
+Virudhunagar District. | Virudhunagar District.
+--- TABLE 1 10x3 ---
+Project Title | AN ADAPTIVE HYBRID ASSURANCE FRAMEWORK FOR RELIABLE AGENTIC AI UNDER DEPLOYMENT  | AN ADAPTIVE HYBRID ASSURANCE FRAMEWORK FOR RELIABLE AGENTIC AI UNDER DEPLOYMENT 
+Project Team Members (Name with Register No) | Kakumanu Bhargava Ram– 99230040583 / Madisetty Venkata Chaitanya Lahari - 992300 | Kakumanu Bhargava Ram– 99230040583 / Madisetty Venkata Chaitanya Lahari - 992300
+Guide Name/Designation | Ms. P. J. Kiruthiga M.E., (PhD). / Assistant Professor  / Department of Computer | Ms. P. J. Kiruthiga M.E., (PhD). / Assistant Professor  / Department of Computer
+Program Concentration Area | Agentic AI — closed-loop runtime assurance and tool-call authorization under dep | Agentic AI — closed-loop runtime assurance and tool-call authorization under dep
+Technical Requirements | Machine Learning (risk scoring) and Agentic AI / LLM tool-use | Machine Learning (risk scoring) and Agentic AI / LLM tool-use
+Engineering standards and realistic constraints in these areas | Engineering standards and realistic constraints in these areas | Engineering standards and realistic constraints in these areas
+Area | Codes & Standards / Realistic Constraints | Tick ✓
+Environmental | The Adaptive Assurance system runs on a regular desktop computer, and requires a |      ✓
+Health and Safety | This is neither a medical or wearable device, nor is it certified under ISO 1497 |      /     ✓
+Sustainability | No additional e-waste. Tools and local models (calculator, SQL, and Open-Meteo)  |  /  /  / ✓
+--- TABLE 2 63x3 ---
+TITLE | TITLE | PAGE NO.
+ABSTRACT  | ABSTRACT  | 
+LIST OF TABLES  | LIST OF TABLES  | 
+LIST OF FIGURES | LIST OF FIGURES | 
+LIST OF ACADEMIC REFERENCE COURSES | LIST OF ACADEMIC REFERENCE COURSES | 
+CHAPTER I | INTRODUCTION  | 
+1.1 | Background and Motivation | Background and Motivation
+1.2 | Problem Statement | Problem Statement
+1.3 | Objectives of the Project | Objectives of the Project
+1.4 | Scope of the Project | Scope of the Project
+1.5 | Methodology Overview | Methodology Overview
+1.6 | Organization of the Report | Organization of the Report
+CHAPTER II | LITERATURE REVIEW  | 
+2.1 | Overview of Related Work | 
+2.2 | Review of Similar Projects or Research Papers | 
+2.3 | Summary and Gap Identification | 
+CHAPTER III | SYSTEM ANALYSIS | 
+3.1 | Requirements Gathering | 
+3.2 | Functional Requirements | 
+3.3 | Non-Functional Requirements | 
+3.4 | Feasibility Study / Technical Feasibility / Operational Feasibility / Economic F | 
+3.5 | Risk Analysis | 
+CHAPTER IV | SYSTEM DESIGN | 
+4.1 |  Overall System Architecture | 
+4.2 | Module Design | 
+4.2.1 | Module 1 | 
+4.2.2 | Module 2(Repeat as per your requirements) | 
+4.3 | Database Design | 
+4.3.1 | ER Diagram | 
+4.3.2 | Database Schema | 
+4.4 | User Interface Design | 
+4.4.1 | User Flow Diagrams | 
+4.3 | Database Design(if Required) | 
+4.3.1 | ER Diagram | 
+4.3.2 | Database Schema | 
+4.4 | User Interface Design | 
+4.4.1 | User Flow Diagrams | 
+CHAPTER V | IMPLEMENTATION | 
+5.1 | Technology Stack | 
+5.1.1 | Programming Languages and Tools | 
+--- TABLE 3 5x3 ---
+TABLES | DETAILS | PAGE NO.
+Table 1 |  | 
+Table 2 |  | 
+Table 3 |  | 
+Table 4 |  | 
+--- TABLE 4 5x3 ---
+FIGURES | DETAILS | PAGE NO.
+Figure 1 |  | 
+Figure 2 |  | 
+Figure 3 |  | 
+Figure 4 |  | 
+--- TABLE 5 6x3 ---
+S. NO. | COURSE CODE | COURSE NAME
+ |  | 
+ |  | 
+ |  | 
+ |  | 
+ |  | 

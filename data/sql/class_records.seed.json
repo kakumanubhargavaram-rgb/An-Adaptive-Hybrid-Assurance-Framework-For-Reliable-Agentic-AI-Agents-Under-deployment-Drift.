@@ -1,0 +1,30 @@
+[
+  {
+    "roll_no": "CSE21",
+    "name": "Ananya Rao",
+    "course": "B.Tech CS",
+    "attendance": 92,
+    "grade": "A"
+  },
+  {
+    "roll_no": "CSE22",
+    "name": "Rahul Mehta",
+    "course": "B.Tech CS",
+    "attendance": 81,
+    "grade": "B"
+  },
+  {
+    "roll_no": "CSE23",
+    "name": "Priya Nair",
+    "course": "B.Tech CS",
+    "attendance": 74,
+    "grade": "C"
+  },
+  {
+    "roll_no": "CSE24",
+    "name": "Vikram Shah",
+    "course": "B.Tech CS",
+    "attendance": 88,
+    "grade": "A"
+  }
+]

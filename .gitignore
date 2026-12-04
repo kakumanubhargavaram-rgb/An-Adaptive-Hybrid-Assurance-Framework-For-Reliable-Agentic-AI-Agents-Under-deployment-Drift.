@@ -1,0 +1,29 @@
+# Environment
+.env
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local traces and live twin (regenerated while the demo runs)
+data/traces/*.jsonl
+data/models/reliability_twin.json
+data/sessions/*.json
+__pycache__/
+.pytest_cache/
+

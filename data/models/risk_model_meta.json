@@ -1,0 +1,19 @@
+{
+  "feature_names": [
+    "invalid_parameters",
+    "wrong_tool",
+    "empty_argument",
+    "window_error_rate",
+    "window_mean_latency_norm",
+    "high_latency_flag",
+    "drifted",
+    "repeat_same_tool",
+    "intent_needs_tool",
+    "mutated_endpoint"
+  ],
+  "n_samples": 16,
+  "n_unsafe": 8,
+  "n_safe": 8,
+  "train_auc": 0.9375,
+  "source": "learned"
+}

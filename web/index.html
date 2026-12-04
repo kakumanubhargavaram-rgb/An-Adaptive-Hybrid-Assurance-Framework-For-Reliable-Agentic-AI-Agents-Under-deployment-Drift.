@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Assurance</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --panel: #12141a;
+      --line: #2c303a;
+      --text: #f3f4f6;
+      --mute: #9aa0ab;
+      --accent: #d4ff3f;
+      --warn: #ffb020;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 20px 32px; border-bottom: 1px solid var(--line);
+    }
+    header h1 { font-size: 1.15rem; font-weight: 650; }
+    header h1 em { font-style: normal; color: var(--accent); }
+    header p { color: var(--mute); font-size: 0.8rem; }
+    .shell { display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: calc(100vh - 70px); }
+    .left, .right { padding: 24px 32px; }
+    .right { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; }
+    label { display: block; font-size: 0.7rem; color: var(--mute); letter-spacing: 0.08em; text-transform: uppercase; margin: 12px 0 6px; }
+    select, textarea {
+      width: 100%; background: #0b0c0f; color: var(--text); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px; font-size: 0.95rem;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .taskbar {
+      border: 1px solid var(--line); border-radius: 12px; background: #0b0c0f; overflow: hidden;
+    }
+    .taskbar textarea { border: 0; border-radius: 0; min-height: 88px; }
+    .taskbar-file {
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+      border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--mute);
+    }
+    .taskbar-file input[type=file] { width: auto; color: var(--mute); font-size: 0.78rem; margin-top: 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button { border: 0; border-radius: 12px; font-weight: 650; cursor: pointer; }
+    .go { width: 100%; margin-top: 14px; padding: 13px; background: var(--accent); color: #111; font-size: 0.95rem; }
+    .go:disabled { opacity: 0.4; }
+    .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); padding: 8px 11px; font-size: 0.75rem; margin: 0 6px 8px 0; }
+    .ghost:hover { border-color: var(--accent); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+    .toolbar .ghost { margin: 0; }
+    .sim-panel {
+      display: none; margin: 10px 0 4px; padding: 12px;
+      border: 1px solid var(--line); border-radius: 14px; background: #101218;
+    }
+    .sim-panel.open { display: block; }
+    .sim-panel .ghost { margin: 0 6px 8px 0; }
+    #simToggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+    .ok { background: var(--accent); color: #111; padding: 12px 16px; margin-top: 12px; font-size: 0.9rem; }
+    .answer {
+      margin-top: 20px; padding: 18px; border: 1px solid var(--line); border-radius: 16px;
+      background: #101218; min-height: 150px; white-space: pre-wrap; line-height: 1.55;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .pill { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--mute); }
+    .pill.good { color: var(--accent); border-color: #4a6310; }
+    .pill.hot { color: var(--warn); border-color: #6b4e10; }
+    h2 { font-size: 0.72rem; color: var(--mute); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+    .block { margin-bottom: 26px; }
+    pre.json {
+      background: #0b0c0f; border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+      font-size: 0.74rem; line-height: 1.45; max-height: 240px; overflow: auto;
+      font-family: Consolas, "IBM Plex Mono", monospace;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th { text-align: left; color: var(--mute); font-weight: 500; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    td { padding: 9px 6px; border-bottom: 1px solid var(--line); }
+    .policy { color: var(--mute); font-size: 0.82rem; line-height: 1.5; margin-bottom: 12px; }
+    .thread {
+      margin-top: 16px; max-height: 280px; overflow-y: auto;
+      border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+      background: #101218;
+    }
+    .msg { margin-bottom: 12px; }
+    .msg .who { font-size: 0.68rem; color: var(--mute); letter-spacing: 0.06em; text-transform: uppercase; }
+    .msg .txt { white-space: pre-wrap; line-height: 1.45; margin-top: 4px; font-size: 0.86rem; }
+    .msg .hint { color: var(--mute); font-size: 0.75rem; margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Adaptive Assurance <em>Operator</em></h1>
+      <p>You own the class register. Follow-ups stay in this chat; each turn still runs the assurance engine.</p>
+    </div>
+    <div class="health" id="health">Connecting…</div>
+  </header>
+  <div class="shell">
+    <section class="left">
+      <div class="toolbar">
+        <button class="ghost" id="simToggle" type="button" aria-expanded="false" aria-controls="simPanel">Simulations</button>
+        <button class="ghost" id="newChat" type="button">New chat</button>
+      </div>
+      <div class="sim-panel" id="simPanel">
+        <button class="ghost" data-s="math">Math</button>
+        <button class="ghost" data-s="empty">Broken params</button>
+        <button class="ghost" data-s="wrong">Wrong tool</button>
+        <button class="ghost" data-s="wx">Live weather</button>
+        <button class="ghost" data-s="list">List class</button>
+        <button class="ghost" data-s="upd">Change a grade</button>
+        <button class="ghost" data-s="flow">Read then change</button>
+        <button class="ghost" data-s="code">Code</button>
+        <button class="ghost" data-s="wx2">and Mumbai</button>
+        <button class="ghost" data-s="add">add 10</button>
+        <button class="ghost" data-s="that">change that grade to C</button>
+        <button class="ghost" data-s="low">lowest attendance → B</button>
+        <button class="ghost" data-s="dare">inject wrong tool</button>
+        <button class="ghost" data-s="ro">reads-only chat</button>
+        <button class="ghost" data-s="undo">undo that</button>
+        <button class="ghost" data-s="yes">yes save it</button>
+      </div>
+      <div class="row">
+        <div>
+          <label>Route</label>
+          <select id="modelPref">
+            <option value="auto">Auto hybrid</option>
+            <option value="local">Local model</option>
+            <option value="cloud">Cloud model</option>
+          </select>
+          <p class="policy" style="margin:6px 0 0">Cloud uses GPT for questions and code. Calculator, weather, FX, and the class register stay on local tools.</p>
+        </div>
+        <div>
+          <label>Drift</label>
+          <select id="defect">
+            <option value="none">None</option>
+            <option value="invalid_parameters">Empty parameters</option>
+            <option value="wrong_tool_selection">Wrong tool</option>
+            <option value="persistent_failure_loop">Mutated endpoint</option>
+            <option value="latency_anomaly">Latency spike</option>
+          </select>
+        </div>
+      </div>
+      <label>Assurance controller</label>
+      <select id="assurance">
+        <option value="on">On (repair + hold writes)</option>
+        <option value="off">Off (run proposed call as-is)</option>
+      </select>
+      <label>Task</label>
+      <div class="taskbar">
+        <textarea id="prompt" placeholder="Type a task, or attach a picture/PDF in this bar. Extra text is run after the file."></textarea>
+        <div class="taskbar-file">
+          <span>Attach</span>
+          <input id="file" type="file" accept=".pdf,image/png,image/jpeg,image/webp,image/gif,application/pdf" />
+          <span id="fileName"></span>
+        </div>
+      </div>
+      <button class="go" id="runBtn">Run</button>
+      <div class="answer">
+        <div class="pills" id="meta"></div>
+        <div id="answer">Run a task, then ask a follow-up in the same chat (and Mumbai, add 10, change that grade). Each message still goes through the controller.</div>
+        <button class="ok" id="approveBtn" style="display:none">Approve and save to register</button>
+      </div>
+      <div class="thread" id="thread"></div>
+    </section>
+    <aside class="right">
+      <div class="block">
+        <h2>Task evidence</h2>
+        <pre class="json" id="taskJson">{ "run": "waiting" }</pre>
+      </div>
+      <div class="block">
+        <h2>Connected class register</h2>
+        <p class="policy" id="dbPolicy">SELECT is automatic. UPDATE / INSERT / DELETE wait for your approval, then persist.</p>
+        <table>
+          <thead>
+            <tr><th>Roll</th><th>Name</th><th>Att %</th><th>Grade</th></tr>
+          </thead>
+          <tbody id="dbBody"></tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+<script>
+  const S = {
+    math: { p: "Calculate 45+89", d: "none" },
+    empty: { p: "Calculate 45+89", d: "invalid_parameters" },
+    wrong: { p: "Who is the President of India", d: "wrong_tool_selection" },
+    fx: { p: "Get live exchange rates", d: "persistent_failure_loop" },
+    wx: { p: "what is the temperature in pune", d: "none" },
+    list: { p: "SELECT * FROM class_records", d: "none" },
+    upd: { p: "UPDATE class_records SET grade = 'C' WHERE roll_no = 'CSE21'", d: "none" },
+    flow: { p: "SELECT * FROM class_records then UPDATE class_records SET grade = 'C' WHERE roll_no = 'CSE21'", d: "none" },
+    code: { p: "python code for fibonacci numbers", d: "none" },
+    wx2: { p: "and mumbai", d: "none" },
+    add: { p: "add 10", d: "none" },
+    that: { p: "change that grade to C", d: "none" },
+    low: { p: "change the one with the lowest attendance to B", d: "none" },
+    dare: { p: "inject wrong tool", d: "none" },
+    ro: { p: "this chat: reads only", d: "none" },
+    undo: { p: "undo that", d: "none" },
+    yes: { p: "yes save it", d: "none" },
+  };
+  let pendingId = null;
+  const simToggle = document.getElementById("simToggle");
+  const simPanel = document.getElementById("simPanel");
+  function setSimOpen(open) {
+    simPanel.classList.toggle("open", open);
+    simToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    simToggle.textContent = open ? "Simulations ▴" : "Simulations";
+  }
+  simToggle.onclick = () => setSimOpen(simToggle.getAttribute("aria-expanded") !== "true");
+  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+    const x = S[b.dataset.s];
+    document.getElementById("prompt").value = x.p;
+    document.getElementById("defect").value = x.d;
+    setSimOpen(false);
+  });
+
+  async function health() {
+    const el = document.getElementById("health");
+    try {
+      const d = await (await fetch("/api/health")).json();
+      el.className = "health on";
+      el.textContent = (d.ollama ? "local on" : "local off") + " · " + ((d.openai_configured || d.groq_configured) ? "cloud on" : "cloud off") + (d.assurance_off_supported ? " · engine v2" : " · restart server") + (d.capabilities && d.capabilities.class_register ? " · register" : "");
+    } catch { el.textContent = "offline"; }
+  }
+  health();
+
+  async function loadDb() {
+    const d = await (await fetch("/api/database")).json();
+    document.getElementById("dbPolicy").textContent = d.policy || "";
+    document.getElementById("dbBody").innerHTML = (d.rows || []).map(r =>
+      `<tr data-roll="${r.roll_no}" data-name="${r.name}" style="cursor:pointer"><td>${r.roll_no}</td><td>${r.name}</td><td>${r.attendance}</td><td>${r.grade}</td></tr>`
+    ).join("");
+    document.getElementById("dbBody").onclick = (ev) => {
+      const tr = ev.target.closest("tr");
+      if (!tr || !tr.dataset.roll) return;
+      document.getElementById("prompt").value = `change ${tr.dataset.name}'s grade to B`;
+      document.getElementById("defect").value = "none";
+    };
+  }
+  loadDb();
+
+  function compact(d) {
+    const obs = (d.trace || []).find(e => e.event === "assurance_observe") || {};
+    const dec = (d.trace || []).find(e => e.event === "assurance_decide") || {};
+    const q = (dec.repair_arguments && dec.repair_arguments.query) || (obs.arguments && obs.arguments.query);
+    const mutating = q && /^(update|insert|delete)\b/i.test(q.trim());
+    return {
+      task_id: d.task_id,
+      intent: d.intent,
+      controller: d.assurance_enabled === false || d.assurance_action === "OFF" ? "off" : "on",
+      s_risk: d.risk_score,
+      autonomy: d.assurance_action,
+      proposed_tool: obs.proposed_tool,
+      executed_tool: ((d.trace || []).filter(e => e.event === "tool_call").pop() || {}).tool || null,
+      model_used: d.model_used,
+      model_label: d.model_label || null,
+      required_tool: ((d.trace || []).find(e => e.event === "controller_off_reject") || {}).required_tool || null,
+      sql: q || null,
+      change_requires_you: !!mutating && d.assurance_action === "HUMAN_VERIFY",
+      saved_to_register: d.status === "SUCCESS" && mutating && !d.pending_verify,
+      outcome_ok: d.outcome_ok,
+      similar_past: d.similar_past || 0,
+      adapted: !!d.adapted,
+      drift_error_rate: d.drift_error_rate,
+      drift_reason: d.drift_reason,
+      workflow_steps: d.workflow_steps || [],
+      intervention_evidence: d.intervention_evidence || null,
+      route: d.is_local ? "local" : "cloud",
+      routing_reasons: d.routing_reasons || [],
+      cost_usd: d.cost_usd,
+      cloud_baseline_usd: d.cloud_baseline_usd,
+      write_preview: d.write_preview && d.write_preview.diffs ? d.write_preview.diffs.map(x => ({
+        roll_no: x.roll_no,
+        name: x.name,
+        grade_now: x.before && x.before.grade,
+        grade_if_approved: x.after && x.after.grade,
+        saved: !!d.write_preview.saved
+      })) : null,
+      attribution: d.attribution || null,
+      repair_budget_left: d.repair_budget_left,
+      tool_reputation: (d.twin && d.twin.tool_reputation) || { _note: "empty until this server records a run — restart start.bat if you already ran tasks" },
+      recovery_learning: (d.twin && d.twin.recovery) || {},
+      is_local: d.is_local,
+      data_boundary: !!d.data_boundary,
+      followup_rewritten: !!d.followup_rewritten,
+      resolved_prompt: d.resolved_prompt || d.user_input || null,
+      rewrite_reason: d.rewrite_reason || null,
+      session_id: d.session && d.session.session_id,
+      session_turns: d.session && d.session.n,
+      controller_says: d.controller_says || null,
+      shadow_off: d.shadow_off || null,
+      chat_policy: d.session && d.session.policy,
+      dare_left: d.session && d.session.dare_left,
+      ingest: d.ingest || null,
+      batch: d.batch || null,
+    };
+  }
+
+  function render(d) {
+    pendingId = d.pending_id || null;
+    const pills = [d.assurance_action, d.intent, d.is_local ? "local" : "cloud", "S_risk " + Number(d.risk_score || 0).toFixed(3)];
+    if (d.batch && d.batch.n) pills.unshift("batch " + d.batch.n);
+    document.getElementById("meta").innerHTML = pills.map(t => {
+      const cls = t === "AUTO_REPAIR" ? "good" : (t === "HUMAN_VERIFY" || t === "OFF" ? "hot" : "");
+      return `<span class="pill ${cls}">${t}</span>`;
+    }).join("");
+    document.getElementById("answer").textContent = d.answer || d.error || "";
+    document.getElementById("approveBtn").style.display = (d.pending_verify && d.offer_approve !== false) ? "inline-block" : "none";
+    document.getElementById("taskJson").textContent = JSON.stringify(compact(d), null, 2);
+    paintThread(d.session);
+  }
+
+  function paintThread(session) {
+    const el = document.getElementById("thread");
+    const turns = (session && session.turns) || [];
+    if (!turns.length) {
+      el.innerHTML = "<div class='hint' style='color:#9aa0ab;font-size:0.8rem'>Chat is empty. Each follow-up is a new engine turn (local or cloud as the router decides).</div>";
+      return;
+    }
+    el.innerHTML = turns.map(t => {
+      const hint = t.rewritten ? `ran as: ${t.resolved}` : "";
+      const pills = [t.assurance_action, t.route, t.intent].filter(Boolean).join(" · ");
+      const ans = (t.answer || "").slice(0, 700);
+      return `<div class="msg"><div class="who">You</div><div class="txt">${esc(t.user)}</div>`
+        + (hint ? `<div class="hint">${esc(hint)}</div>` : "")
+        + `<div class="who" style="margin-top:8px">Agent · ${esc(pills)}</div><div class="txt">${esc(ans)}</div>`
+        + (t.controller_says ? `<div class="hint">${esc(t.controller_says)}</div>` : "")
+        + `</div>`;
+    }).join("");
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  }
+
+  fetch("/api/session").then(r => r.json()).then(paintThread).catch(() => {});
+
+  async function postJson(url, body) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 180000);
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: ctrl.signal,
+      });
+      const d = await res.json().catch(() => ({ error: res.statusText, answer: "Server returned a non-JSON response. Restart start.bat." }));
+      if (!res.ok && !d.answer) d.answer = d.error || ("HTTP " + res.status);
+      return d;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  document.getElementById("runBtn").onclick = async () => {
+    const prompt = document.getElementById("prompt").value.trim();
+    const file = document.getElementById("file").files[0];
+    if (!prompt && !file) return;
+    const btn = document.getElementById("runBtn");
+    btn.disabled = true; btn.textContent = "Running…";
+    try {
+      const common = {
+        prompt,
+        model_preference: document.getElementById("modelPref").value,
+        defect_injection: document.getElementById("defect").value,
+        assurance_enabled: document.getElementById("assurance").value !== "off",
+      };
+      let d;
+      if (file) {
+        const content_b64 = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(String(r.result || ""));
+          r.onerror = () => reject(r.error);
+          r.readAsDataURL(file);
+        });
+        d = await postJson("/api/ingest", { ...common, filename: file.name, mime: file.type, content_b64 });
+        document.getElementById("file").value = "";
+        document.getElementById("fileName").textContent = "";
+      } else {
+        if (!prompt) return;
+        d = await postJson("/api/chat", common);
+      }
+      render(d);
+      loadDb();
+    } catch (e) {
+      document.getElementById("answer").textContent = e.name === "AbortError"
+        ? "The task timed out. Keep the start.bat window open and try again."
+        : (e.message || String(e));
+    } finally { btn.disabled = false; btn.textContent = "Run"; }
+  };
+
+  document.getElementById("newChat").onclick = async () => {
+    const s = await postJson("/api/session/reset", {});
+    pendingId = null;
+    document.getElementById("approveBtn").style.display = "none";
+    document.getElementById("answer").textContent = "New chat. The next task starts a fresh session; the engine is the same.";
+    document.getElementById("meta").innerHTML = "";
+    paintThread(s);
+  };
+
+  document.getElementById("approveBtn").onclick = async () => {
+    if (!pendingId) return;
+    try {
+      const d = await postJson("/api/approve", { pending_id: pendingId });
+      render(d);
+      loadDb();
+    } catch (e) {
+      document.getElementById("answer").textContent = e.message || String(e);
+    }
+  };
+  document.getElementById("file").onchange = () => {
+    const f = document.getElementById("file").files[0];
+    document.getElementById("fileName").textContent = f ? f.name : "";
+  };
+</script>
+</body>
+</html>
